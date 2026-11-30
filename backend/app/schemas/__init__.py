@@ -5,6 +5,27 @@ from app.schemas.document import (
     DocumentReadResponse,
 )
 from app.schemas.pagination import PaginatedResponse
+from app.schemas.user import (
+    TokenResponse,
+    UserLoginRequest,
+    UserRegisterRequest,
+    UserResponse,
+)
+from app.schemas.workspace import (
+    WorkspaceCreateRequest,
+    WorkspaceResponse,
+)
+from app.schemas.chat import (
+    ChatRole,
+    ToolFunctionDefinition,
+    ToolDefinition,
+    ToolCallFunction,
+    ToolCall,
+    ChatMessage,
+    TokenUsage,
+    ChatRequest,
+    ChatResponse,
+)
 
 __all__ = [
     "DocSourceType",
@@ -13,4 +34,19 @@ __all__ = [
     "MetadataDict",
     "PaginatedResponse",
     "TextChunk",
+    "UserRegisterRequest",
+    "UserLoginRequest",
+    "TokenResponse",
+    "UserResponse",
+    "WorkspaceCreateRequest",
+    "WorkspaceResponse",
+    "ChatRole",
+    "ToolFunctionDefinition",
+    "ToolDefinition",
+    "ToolCallFunction",
+    "ToolCall",
+    "ChatMessage",
+    "TokenUsage",
+    "ChatRequest",
+    "ChatResponse",
 ]

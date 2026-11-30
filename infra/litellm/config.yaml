@@ -1,0 +1,29 @@
+# Cấu hình LiteLLM Proxy (AI Gateway cho DocMind)
+# Cho phép gọi Gemini, Claude, OpenAI/Codex, Ollama qua 1 chuẩn HTTP duy nhất: POST /v1/chat/completions
+model_list:
+  # 1. Google Gemini (Mặc định)
+  - model_name: gemini-2.5-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+  # 2. Anthropic Claude
+  - model_name: claude-sonnet
+    litellm_params:
+      model: anthropic/claude-sonnet-4-20250514
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # 3. OpenAI / Codex
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # 4. Ollama Local (Chạy trên máy host)
+  - model_name: ollama-local
+    litellm_params:
+      model: ollama/qwen2.5:7b
+      api_base: http://host.docker.internal:11434
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
