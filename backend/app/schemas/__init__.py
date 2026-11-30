@@ -15,6 +15,17 @@ from app.schemas.workspace import (
     WorkspaceCreateRequest,
     WorkspaceResponse,
 )
+from app.schemas.chat import (
+    ChatRole,
+    ToolFunctionDefinition,
+    ToolDefinition,
+    ToolCallFunction,
+    ToolCall,
+    ChatMessage,
+    TokenUsage,
+    ChatRequest,
+    ChatResponse,
+)
 
 __all__ = [
     "DocSourceType",
@@ -29,4 +40,13 @@ __all__ = [
     "UserResponse",
     "WorkspaceCreateRequest",
     "WorkspaceResponse",
+    "ChatRole",
+    "ToolFunctionDefinition",
+    "ToolDefinition",
+    "ToolCallFunction",
+    "ToolCall",
+    "ChatMessage",
+    "TokenUsage",
+    "ChatRequest",
+    "ChatResponse",
 ]

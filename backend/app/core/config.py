@@ -11,15 +11,24 @@ class Settings(BaseSettings):
     app_env: str = "dev"
     database_url: str = "postgresql+asyncpg://docmind:docmind@db:5432/docmind"
 
-    # LLM provider: đổi bằng env, không sửa code (xem Module 3)
+    # LLM provider & AI Gateway (LiteLLM Proxy / OpenAI-Compatible)
     llm_provider: str = "gemini"
     llm_model: str = "gemini-2.5-flash"
+    llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    llm_api_key: str = ""
     gemini_api_key: str = ""
+    llm_timeout_seconds: float = 30.0
+    llm_max_retries: int = 3
 
     # jwt Auth
     jwt_secret_key: str = "dev-secret-key-change-in-production-at-least-32-characters"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 5
+    
+    @property
+    def resolved_llm_api_key(self) -> str:
+        """prioritizing get LLM_API_KEY, fallback GEMINI_API_KEY or dummy key for Ollama."""
+        return self.llm_api_key or self.gemini_api_key or "sk-no-key-required"
 
 
 @lru_cache

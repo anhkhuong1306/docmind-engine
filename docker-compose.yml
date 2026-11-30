@@ -34,5 +34,18 @@ services:
     #   db:
     #     condition: service_healthy
 
+  # Optional AI Gateway: chạy bằng `docker compose --profile gateway up -d`
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    profiles: ["gateway"]
+    env_file: .env
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./infra/litellm/config.yaml:/app/config.yaml:ro
+
 # volumes:
 #   pgdata:
