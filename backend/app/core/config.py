@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 30.0
     llm_max_retries: int = 3
 
+    # Embedding provider (Mặc định Gemini MRL 768 dims)
+    embedding_provider: str = "gemini"
+    embedding_model: str = "gemini-embedding-001"
+    embedding_dimensions: int = 768
+    embedding_base_url: str = ""
+    embedding_batch_size: int = 64
+
     # jwt Auth
     jwt_secret_key: str = "dev-secret-key-change-in-production-at-least-32-characters"
     jwt_algorithm: str = "HS256"
@@ -30,6 +37,9 @@ class Settings(BaseSettings):
         """prioritizing get LLM_API_KEY, fallback GEMINI_API_KEY or dummy key for Ollama."""
         return self.llm_api_key or self.gemini_api_key or "sk-no-key-required"
 
+    @property
+    def resolved_embedding_base_url(self) -> str:
+        return self.embedding_base_url or self.llm_base_url
 
 @lru_cache
 def get_settings() -> Settings:

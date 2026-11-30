@@ -25,5 +25,12 @@ model_list:
       model: ollama/qwen2.5:7b
       api_base: http://host.docker.internal:11434
 
+    
+  # 5. Embedding: Google Gemini (default)
+  - model_name: gemini-embedding-001
+    litellm_params:
+      model: gemini/gemini-embedding-001
+      api_key: os.environ/GEMINI_API_KEY
+
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
