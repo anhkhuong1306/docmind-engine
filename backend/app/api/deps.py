@@ -11,6 +11,7 @@ from app.core.security import decode_access_token
 from app.db.session import get_db
 from app.models.user import User
 from app.llm import LLMProvider, get_llm_provider
+from app.embeddings import EmbeddingProvider, get_embedding_provider
 
 # HTTPBearer instance for extraction the token from the Authorization header.
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -62,3 +63,4 @@ async def get_current_user(
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 LLMClient = Annotated[LLMProvider, Depends(get_llm_provider)]
+EmbeddingClient = Annotated[EmbeddingProvider, Depends(get_embedding_provider)]
